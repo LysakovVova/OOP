@@ -19,11 +19,30 @@ public enum AssessmentType {
     /** Защита выпускной квалификационной работы. */
     THESIS_DEFENSE;
 
-    boolean countsForDiploma() {
+    /**
+     * Определяет, может ли оценка войти в расчёт диплома.
+     *
+     * @return true для экзамена, дифференцированного зачёта и отчёта по практике
+     */
+    public boolean countsForDiploma() {
         return this == EXAM || this == GRADED_CREDIT || this == PRACTICE_REPORT;
     }
 
-    boolean countsForScholarship() {
+    /**
+     * Определяет, учитывается ли контроль при проверке результатов сессии.
+     *
+     * @return true для итоговых оценок и обычных зачётов
+     */
+    public boolean isSessionControl() {
         return countsForDiploma() || this == CREDIT;
+    }
+
+    /**
+     * Определяет, обязателен ли контроль для завершения обучения.
+     *
+     * @return true для контролей сессии и защиты ВКР
+     */
+    public boolean isRequiredForGraduation() {
+        return isSessionControl() || this == THESIS_DEFENSE;
     }
 }

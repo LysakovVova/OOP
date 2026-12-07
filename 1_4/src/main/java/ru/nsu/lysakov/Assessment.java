@@ -11,14 +11,12 @@ import java.util.Objects;
  * @param name название работы, различающее контроли одного вида по дисциплине
  */
 public record Assessment(String subject, int semester, AssessmentType type, String name) {
-    static final int LAST_SEMESTER = 8;
-
     /** Проверяет данные учебного плана при создании записи. */
     public Assessment {
         Objects.requireNonNull(subject, "Укажите дисциплину");
         Objects.requireNonNull(type, "Укажите вид контроля");
         Objects.requireNonNull(name, "Укажите название контроля");
-        if (semester < 1 || semester > LAST_SEMESTER) {
+        if (semester < 1 || semester > Semester.LAST_NUMBER) {
             throw new IllegalArgumentException("Семестр контроля должен быть от 1 до 8");
         }
     }

@@ -17,15 +17,34 @@ public enum Grade {
 
     private final int points;
 
-    Grade(int points) {
+    private Grade(int points) {
         this.points = points;
     }
 
-    int points() {
+    /**
+     * Возвращает числовое значение оценки.
+     *
+     * @return число баллов, либо ноль для результата обычного зачёта
+     */
+    public int points() {
         return points;
     }
 
-    boolean isNumeric() {
+    /**
+     * Определяет, можно ли использовать результат в расчёте среднего балла.
+     *
+     * @return true для оценок от 2 до 5
+     */
+    public boolean isNumeric() {
         return points > 0;
+    }
+
+    /**
+     * Проверяет, считается ли контроль сданным с этой оценкой.
+     *
+     * @return true для оценок от 3 до 5 и результата «зачтено»
+     */
+    public boolean isPassing() {
+        return this != UNSATISFACTORY && this != FAILED;
     }
 }

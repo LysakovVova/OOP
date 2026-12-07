@@ -20,8 +20,9 @@ public class Main {
         Assessment algorithms = new Assessment("Алгоритмы", 2, AssessmentType.EXAM, "Экзамен");
         Assessment databases = new Assessment("Базы данных", 3, AssessmentType.EXAM, "Экзамен");
         Assessment thesis = new Assessment("ВКР", 8, AssessmentType.THESIS_DEFENSE, "Защита");
-        GradeBook book = new GradeBook(Funding.FEE_PAYING,
+        Curriculum curriculum = new Curriculum(
                 List.of(algebra, programming, algorithms, databases, thesis));
+        GradeBook book = new GradeBook(Funding.FEE_PAYING, curriculum);
 
         book.recordGrade(algebra, Grade.EXCELLENT);
         book.recordGrade(programming, Grade.EXCELLENT);
@@ -32,7 +33,8 @@ public class Main {
         System.out.printf(Locale.forLanguageTag("ru"), "Средний балл: %.2f%n",
                 book.averageGrade().orElseThrow());
         System.out.println("Перевод на бюджет: " + answer(book.canTransferToStateFunding()));
-        System.out.println("Диплом с отличием: " + answer(book.canGetHonorsDiploma()));
+        System.out.println("Диплом с отличием: " + answer(book.canGetRedDiploma()));
+        System.out.println("Прогноз диплома с отличием: " + answer(book.canGetHonorsDiploma()));
         System.out.println("Повышенная стипендия: " + answer(book.canGetIncreasedScholarship()));
     }
 

@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Test;
 class GradeBookTest {
     private static final Assessment THESIS = assessment("ВКР", 8, AssessmentType.THESIS_DEFENSE);
 
+    // Средний балл учитывает числовые оценки и результат пересдачи.
     @Test
     void averagesNumericGradesAndReplacesRetakenGrades() {
         Assessment exam = assessment("Алгебра", 1, AssessmentType.EXAM);
@@ -31,6 +32,7 @@ class GradeBookTest {
         assertEquals(5.0, book.averageGrade().orElseThrow());
     }
 
+    // Для перевода на бюджет проверяются экзамены двух последних завершённых сессий.
     @Test
     void checksExamsFromTwoCompletedSessionsForTransfer() {
         Assessment first = assessment("Алгебра", 1, AssessmentType.EXAM);
@@ -59,6 +61,7 @@ class GradeBookTest {
         assertTrue(book.canTransferToStateFunding());
     }
 
+    // Прогноз диплома учитывает последнюю оценку по предмету и незавершённые работы.
     @Test
     void usesTheLastGradePerSubjectAndUnfinishedCoursesForHonors() {
         Assessment early = assessment("Алгебра", 1, AssessmentType.EXAM);
@@ -88,6 +91,7 @@ class GradeBookTest {
         assertFalse(book.canGetHonorsDiploma());
     }
 
+    // Если ВКР уже защищена, для диплома с отличием нужна пятёрка.
     @Test
     void requiresAnExcellentThesisWhenItHasBeenGraded() {
         Assessment exam = assessment("Алгебра", 1, AssessmentType.EXAM);
@@ -106,6 +110,45 @@ class GradeBookTest {
         assertThrows(IllegalStateException.class, book::advanceSemester);
     }
 
+    // Красный диплом требует сдачи всех обязательных работ по актуальному плану.
+    @Test
+    void redDiplomaRequiresEveryMandatoryAssessmentInTheCurrentCurriculum() {
+        Assessment exam = assessment("Алгебра", 1, AssessmentType.EXAM);
+        Assessment credit = assessment("Физкультура", 8, AssessmentType.CREDIT);
+        Curriculum curriculum = new Curriculum(List.of(exam, THESIS));
+        GradeBook book = new GradeBook(Funding.STATE_FUNDED, curriculum);
+
+        assertTrue(book.canGetHonorsDiploma());
+        assertFalse(book.canGetRedDiploma());
+        book.recordGrade(exam, Grade.EXCELLENT);
+        for (int semester = 1; semester < 8; semester++) {
+            book.advanceSemester();
+        }
+        book.recordGrade(THESIS, Grade.EXCELLENT);
+        assertTrue(book.canGetRedDiploma());
+
+        curriculum.addAssessment(credit);
+        assertEquals(List.of(THESIS, credit), curriculum.assessmentsIn(8));
+        assertTrue(book.canGetHonorsDiploma());
+        assertFalse(book.canGetRedDiploma());
+        book.recordGrade(credit, Grade.FAILED);
+        assertFalse(book.canGetRedDiploma());
+        book.recordGrade(credit, Grade.PASSED);
+        assertTrue(book.canGetRedDiploma());
+
+        Assessment examToCancel = assessment("Алгоритмы", 8, AssessmentType.EXAM);
+        curriculum.addAssessment(examToCancel);
+        assertFalse(book.canGetRedDiploma());
+        assertTrue(curriculum.removeAssessment(examToCancel));
+        assertTrue(book.canGetRedDiploma());
+        assertThrows(IllegalArgumentException.class,
+                () -> book.recordGrade(examToCancel, Grade.EXCELLENT));
+
+        assertTrue(curriculum.removeAssessment(THESIS));
+        assertFalse(book.canGetRedDiploma());
+    }
+
+    // Стипендия зависит от результатов предыдущей сессии и обучения на бюджете.
     @Test
     void scholarshipsUseThePreviousSessionAndRequireStateFunding() {
         Assessment exam = assessment("Алгебра", 1, AssessmentType.EXAM);
@@ -136,6 +179,7 @@ class GradeBookTest {
         assertFalse(paid.canGetIncreasedScholarship());
     }
 
+    // Некорректный учебный план и недопустимые оценки вызывают ошибку.
     @Test
     void rejectsInvalidCurriculumAndGrades() {
         Assessment exam = assessment("Алгебра", 1, AssessmentType.EXAM);
@@ -147,7 +191,7 @@ class GradeBookTest {
                 () -> assessment("Алгебра", 0, AssessmentType.EXAM));
         assertThrows(IllegalArgumentException.class, () -> book(Funding.FEE_PAYING, exam, exam));
         assertThrows(IllegalArgumentException.class,
-                () -> new GradeBook(Funding.FEE_PAYING, List.of(exam)));
+                () -> new Curriculum(List.of(exam)));
         assertThrows(IllegalArgumentException.class, () -> book.recordGrade(exam, Grade.PASSED));
         assertThrows(IllegalArgumentException.class, () -> book.recordGrade(credit, Grade.GOOD));
         assertThrows(IllegalArgumentException.class, () -> book.recordGrade(future, Grade.GOOD));
@@ -162,6 +206,6 @@ class GradeBookTest {
     private static GradeBook book(Funding funding, Assessment... assessments) {
         List<Assessment> curriculum = new ArrayList<>(List.of(assessments));
         curriculum.add(THESIS);
-        return new GradeBook(funding, curriculum);
+        return new GradeBook(funding, new Curriculum(curriculum));
     }
 }
