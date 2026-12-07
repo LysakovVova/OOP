@@ -49,9 +49,13 @@ loadScripts(document, 'script');</script>
 <div class="header">
 <h1>Index</h1>
 </div>
-<a href="#I:A">A</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a>
+<a href="#I:A">A</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a>
 <h2 class="title" id="I:A">A</h2>
 <dl class="index">
+<dt><a href="ru/nsu/lysakov/Curriculum.html#addAssessment(ru.nsu.lysakov.Assessment)" class="member-name-link">addAssessment(Assessment)</a> - Method in class ru.nsu.lysakov.<a href="ru/nsu/lysakov/Curriculum.html" title="class in ru.nsu.lysakov">Curriculum</a></dt>
+<dd>
+<div class="block">Добавляет контроль в конец списка работ его семестра.</div>
+</dd>
 <dt><a href="ru/nsu/lysakov/GradeBook.html#advanceSemester()" class="member-name-link">advanceSemester()</a> - Method in class ru.nsu.lysakov.<a href="ru/nsu/lysakov/GradeBook.html" title="class in ru.nsu.lysakov">GradeBook</a></dt>
 <dd>
 <div class="block">Завершает текущий семестр.</div>
@@ -63,6 +67,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="ru/nsu/lysakov/Assessment.html#%3Cinit%3E(java.lang.String,int,ru.nsu.lysakov.AssessmentType,java.lang.String)" class="member-name-link">Assessment(String, int, AssessmentType, String)</a> - Constructor for record class ru.nsu.lysakov.<a href="ru/nsu/lysakov/Assessment.html" title="class in ru.nsu.lysakov">Assessment</a></dt>
 <dd>
 <div class="block">Проверяет данные учебного плана при создании записи.</div>
+</dd>
+<dt><a href="ru/nsu/lysakov/Curriculum.html#assessmentsIn(int)" class="member-name-link">assessmentsIn(int)</a> - Method in class ru.nsu.lysakov.<a href="ru/nsu/lysakov/Curriculum.html" title="class in ru.nsu.lysakov">Curriculum</a></dt>
+<dd>
+<div class="block">Возвращает текущий список контролей указанного семестра.</div>
 </dd>
 <dt><a href="ru/nsu/lysakov/AssessmentType.html" class="type-name-link" title="enum class in ru.nsu.lysakov">AssessmentType</a> - Enum Class in <a href="ru/nsu/lysakov/package-summary.html">ru.nsu.lysakov</a></dt>
 <dd>
@@ -87,6 +95,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Проверяет результаты предыдущего семестра для повышенной стипендии в текущем.</div>
 </dd>
+<dt><a href="ru/nsu/lysakov/GradeBook.html#canGetRedDiploma()" class="member-name-link">canGetRedDiploma()</a> - Method in class ru.nsu.lysakov.<a href="ru/nsu/lysakov/GradeBook.html" title="class in ru.nsu.lysakov">GradeBook</a></dt>
+<dd>
+<div class="block">Проверяет, выполнены ли требования к диплому с отличием по действующему плану.</div>
+</dd>
 <dt><a href="ru/nsu/lysakov/GradeBook.html#canTransferToStateFunding()" class="member-name-link">canTransferToStateFunding()</a> - Method in class ru.nsu.lysakov.<a href="ru/nsu/lysakov/GradeBook.html" title="class in ru.nsu.lysakov">GradeBook</a></dt>
 <dd>
 <div class="block">Проверяет, что все экзамены двух последних завершённых экзаменационных сессий
@@ -96,9 +108,25 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Коллоквиум.</div>
 </dd>
+<dt><a href="ru/nsu/lysakov/Curriculum.html#contains(ru.nsu.lysakov.Assessment)" class="member-name-link">contains(Assessment)</a> - Method in class ru.nsu.lysakov.<a href="ru/nsu/lysakov/Curriculum.html" title="class in ru.nsu.lysakov">Curriculum</a></dt>
+<dd>
+<div class="block">Проверяет наличие контроля в действующем плане.</div>
+</dd>
+<dt><a href="ru/nsu/lysakov/AssessmentType.html#countsForDiploma()" class="member-name-link">countsForDiploma()</a> - Method in enum class ru.nsu.lysakov.<a href="ru/nsu/lysakov/AssessmentType.html" title="enum class in ru.nsu.lysakov">AssessmentType</a></dt>
+<dd>
+<div class="block">Определяет, может ли оценка войти в расчёт диплома.</div>
+</dd>
 <dt><a href="ru/nsu/lysakov/AssessmentType.html#CREDIT" class="member-name-link">CREDIT</a> - Enum constant in enum class ru.nsu.lysakov.<a href="ru/nsu/lysakov/AssessmentType.html" title="enum class in ru.nsu.lysakov">AssessmentType</a></dt>
 <dd>
 <div class="block">Обычный зачёт.</div>
+</dd>
+<dt><a href="ru/nsu/lysakov/Curriculum.html" class="type-name-link" title="class in ru.nsu.lysakov">Curriculum</a> - Class in <a href="ru/nsu/lysakov/package-summary.html">ru.nsu.lysakov</a></dt>
+<dd>
+<div class="block">Учебный план, который можно менять в течение обучения.</div>
+</dd>
+<dt><a href="ru/nsu/lysakov/Curriculum.html#%3Cinit%3E(java.util.List)" class="member-name-link">Curriculum(List)</a> - Constructor for class ru.nsu.lysakov.<a href="ru/nsu/lysakov/Curriculum.html" title="class in ru.nsu.lysakov">Curriculum</a></dt>
+<dd>
+<div class="block">Создаёт учебный план с одной защитой ВКР.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:E">E</h2>
@@ -145,9 +173,9 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Электронная зачётная книжка одного студента.</div>
 </dd>
-<dt><a href="ru/nsu/lysakov/GradeBook.html#%3Cinit%3E(ru.nsu.lysakov.Funding,java.util.List)" class="member-name-link">GradeBook(Funding, List)</a> - Constructor for class ru.nsu.lysakov.<a href="ru/nsu/lysakov/GradeBook.html" title="class in ru.nsu.lysakov">GradeBook</a></dt>
+<dt><a href="ru/nsu/lysakov/GradeBook.html#%3Cinit%3E(ru.nsu.lysakov.Funding,ru.nsu.lysakov.Curriculum)" class="member-name-link">GradeBook(Funding, Curriculum)</a> - Constructor for class ru.nsu.lysakov.<a href="ru/nsu/lysakov/GradeBook.html" title="class in ru.nsu.lysakov">GradeBook</a></dt>
 <dd>
-<div class="block">Создаёт зачётную книжку на начало первого семестра.</div>
+<div class="block">Создаёт зачётную книжку, которая учитывает последующие изменения учебного плана.</div>
 </dd>
 <dt><a href="ru/nsu/lysakov/AssessmentType.html#GRADED_CREDIT" class="member-name-link">GRADED_CREDIT</a> - Enum constant in enum class ru.nsu.lysakov.<a href="ru/nsu/lysakov/AssessmentType.html" title="enum class in ru.nsu.lysakov">AssessmentType</a></dt>
 <dd>
@@ -159,6 +187,29 @@ loadScripts(document, 'script');</script>
 <dt><a href="ru/nsu/lysakov/Assessment.html#hashCode()" class="member-name-link">hashCode()</a> - Method in record class ru.nsu.lysakov.<a href="ru/nsu/lysakov/Assessment.html" title="class in ru.nsu.lysakov">Assessment</a></dt>
 <dd>
 <div class="block">Returns a hash code value for this object.</div>
+</dd>
+<dt><a href="ru/nsu/lysakov/Curriculum.html#hasThesisDefense()" class="member-name-link">hasThesisDefense()</a> - Method in class ru.nsu.lysakov.<a href="ru/nsu/lysakov/Curriculum.html" title="class in ru.nsu.lysakov">Curriculum</a></dt>
+<dd>
+<div class="block">Проверяет действующий план на наличие защиты ВКР.</div>
+</dd>
+</dl>
+<h2 class="title" id="I:I">I</h2>
+<dl class="index">
+<dt><a href="ru/nsu/lysakov/Grade.html#isNumeric()" class="member-name-link">isNumeric()</a> - Method in enum class ru.nsu.lysakov.<a href="ru/nsu/lysakov/Grade.html" title="enum class in ru.nsu.lysakov">Grade</a></dt>
+<dd>
+<div class="block">Определяет, можно ли использовать результат в расчёте среднего балла.</div>
+</dd>
+<dt><a href="ru/nsu/lysakov/Grade.html#isPassing()" class="member-name-link">isPassing()</a> - Method in enum class ru.nsu.lysakov.<a href="ru/nsu/lysakov/Grade.html" title="enum class in ru.nsu.lysakov">Grade</a></dt>
+<dd>
+<div class="block">Проверяет, считается ли контроль сданным с этой оценкой.</div>
+</dd>
+<dt><a href="ru/nsu/lysakov/AssessmentType.html#isRequiredForGraduation()" class="member-name-link">isRequiredForGraduation()</a> - Method in enum class ru.nsu.lysakov.<a href="ru/nsu/lysakov/AssessmentType.html" title="enum class in ru.nsu.lysakov">AssessmentType</a></dt>
+<dd>
+<div class="block">Определяет, обязателен ли контроль для завершения обучения.</div>
+</dd>
+<dt><a href="ru/nsu/lysakov/AssessmentType.html#isSessionControl()" class="member-name-link">isSessionControl()</a> - Method in enum class ru.nsu.lysakov.<a href="ru/nsu/lysakov/AssessmentType.html" title="enum class in ru.nsu.lysakov">AssessmentType</a></dt>
+<dd>
+<div class="block">Определяет, учитывается ли контроль при проверке результатов сессии.</div>
 </dd>
 </dl>
 <h2 class="title" id="I:M">M</h2>
@@ -185,6 +236,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Зачтено.</div>
 </dd>
+<dt><a href="ru/nsu/lysakov/Grade.html#points()" class="member-name-link">points()</a> - Method in enum class ru.nsu.lysakov.<a href="ru/nsu/lysakov/Grade.html" title="enum class in ru.nsu.lysakov">Grade</a></dt>
+<dd>
+<div class="block">Возвращает числовое значение оценки.</div>
+</dd>
 <dt><a href="ru/nsu/lysakov/AssessmentType.html#PRACTICE_REPORT" class="member-name-link">PRACTICE_REPORT</a> - Enum constant in enum class ru.nsu.lysakov.<a href="ru/nsu/lysakov/AssessmentType.html" title="enum class in ru.nsu.lysakov">AssessmentType</a></dt>
 <dd>
 <div class="block">Защита отчёта по практике.</div>
@@ -195,6 +250,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="ru/nsu/lysakov/GradeBook.html#recordGrade(ru.nsu.lysakov.Assessment,ru.nsu.lysakov.Grade)" class="member-name-link">recordGrade(Assessment, Grade)</a> - Method in class ru.nsu.lysakov.<a href="ru/nsu/lysakov/GradeBook.html" title="class in ru.nsu.lysakov">GradeBook</a></dt>
 <dd>
 <div class="block">Записывает оценку текущего или прошедшего семестра, в том числе после пересдачи.</div>
+</dd>
+<dt><a href="ru/nsu/lysakov/Curriculum.html#removeAssessment(ru.nsu.lysakov.Assessment)" class="member-name-link">removeAssessment(Assessment)</a> - Method in class ru.nsu.lysakov.<a href="ru/nsu/lysakov/Curriculum.html" title="class in ru.nsu.lysakov">Curriculum</a></dt>
+<dd>
+<div class="block">Убирает контроль из учебного плана.</div>
 </dd>
 <dt><a href="ru/nsu/lysakov/package-summary.html">ru.nsu.lysakov</a> - package ru.nsu.lysakov</dt>
 <dd>&nbsp;</dd>
@@ -274,7 +333,7 @@ the order they are declared.</div>
 the order they are declared.</div>
 </dd>
 </dl>
-<a href="#I:A">A</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a></main>
+<a href="#I:A">A</a>&nbsp;<a href="#I:C">C</a>&nbsp;<a href="#I:E">E</a>&nbsp;<a href="#I:F">F</a>&nbsp;<a href="#I:G">G</a>&nbsp;<a href="#I:H">H</a>&nbsp;<a href="#I:I">I</a>&nbsp;<a href="#I:M">M</a>&nbsp;<a href="#I:N">N</a>&nbsp;<a href="#I:P">P</a>&nbsp;<a href="#I:R">R</a>&nbsp;<a href="#I:S">S</a>&nbsp;<a href="#I:T">T</a>&nbsp;<a href="#I:U">U</a>&nbsp;<a href="#I:V">V</a>&nbsp;<br><a href="allclasses-index.html">All&nbsp;Classes&nbsp;and&nbsp;Interfaces</a><span class="vertical-separator">|</span><a href="allpackages-index.html">All&nbsp;Packages</a></main>
 </div>
 </body>
 </html>
